@@ -1,0 +1,40 @@
+services:
+  rails_app:
+    build: .
+    command: bundle exec rails s -p 3000 -b 0.0.0.0
+    volumes:
+      - .:/app
+    ports:
+      - "${PORT}:${PORT}"
+    depends_on:
+      - db
+      - rustfs
+    env_file:
+      - .env
+      
+  rustfs:
+    image: rustfs/rustfs:latest
+    restart: always
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - rustfs-data:/data
+      - rustfs-logs:/logs
+    env_file:
+      - .env
+
+  db:
+    image: mysql:8.0
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+
+volumes:
+  mysql-data:
+  rustfs-data:
+  rustfs-logs:
