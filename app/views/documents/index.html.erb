@@ -1,12 +1,11 @@
 <h1>Documents</h1>
 
-<%= link_to "New Document", new_document_path %>
+<%= link_to "Upload", new_document_path %>
 
 <ul>
   <% @documents.each do |doc| %>
     <li>
-      <%= doc.title %> –
-      <%= link_to "Download", doc.file.url %>
+      <%= link_to doc.file.identifier, doc.file.url %>
     </li>
   <% end %>
 </ul>

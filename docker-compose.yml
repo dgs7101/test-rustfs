@@ -20,7 +20,6 @@ services:
       - "9001:9001"
     volumes:
       - rustfs-data:/data
-      - rustfs-logs:/logs
     env_file:
       - .env
 
